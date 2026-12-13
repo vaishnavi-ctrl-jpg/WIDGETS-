@@ -4,6 +4,8 @@
 
 The area outside the notebook is transparent. The four example tasks shown above are included for first launch; your own tasks stay on your device.
 
+**[Try the interactive browser demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/)** to add, check off, and delete tasks before installing. Demo tasks stay in your browser.
+
 ## Install on Windows
 
 1. Install [Rainmeter 4.5 or newer](https://www.rainmeter.net/).

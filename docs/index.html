@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try the interactive Pink Pixel To-Do widget in your browser. No install needed.">
+<title>Pink Pixel To-Do · Live demo</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;background:#fff1f6;color:#51283b}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 45%,#fff 0,#fff1f6 53%,#f9d8e6 100%)}
+main{max-width:52rem;margin:auto;padding:2rem 1rem 2.5rem;text-align:center}
+.eyebrow{text-transform:uppercase;font-size:.75rem;letter-spacing:.18em;font-weight:750;color:#914365;margin:0}
+h1{color:#692847;font-size:clamp(1.85rem,5vw,2.7rem);line-height:1.12;margin:.4rem 0}
+.intro{margin:.55rem auto 1rem;max-width:33rem}
+#frame{margin:auto;width:min(100%,var(--widget-width,489px));container-type:inline-size}
+#widget{position:relative;aspect-ratio:489/476;text-align:left}
+#art{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #71214e;outline-offset:2px}
+#rows{position:absolute;left:14.3%;right:10%;top:34.1%;display:grid;gap:0;height:44.1%;grid-template-rows:repeat(5,1fr)}
+.task{display:grid;grid-template-columns:8cqw minmax(0,1fr) 7.6cqw 6.1cqw;align-items:center;color:#2a1821}
+.task button{background:transparent;border:0;padding:0;min-width:0;height:6.8cqw;color:inherit}
+.task button img{display:block;margin:auto;width:74%;height:85%;object-fit:contain;pointer-events:none}
+.task .mark img{width:86%}
+.task .title{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:4.1cqw;font-weight:650}
+.task .remove{font-size:3.8cqw;color:#913b60;justify-self:center;width:100%}
+#progress{position:absolute;left:14.11%;top:86.76%;height:3.78%;width:68%;border-radius:99px;overflow:hidden}
+#fill{height:100%;border-radius:inherit;background:linear-gradient(#ffbbd2,#e78ba9);transition:width .18s ease}
+#percent{position:absolute;left:14.11%;width:68%;top:86.2%;height:5.2%;display:grid;place-items:center;font-size:2.75cqw;font-weight:800;color:#803653;pointer-events:none}
+#plus{position:absolute;left:83.5%;top:84.9%;width:6%;height:6.2%;padding:0;border:0;background:transparent}
+#plus img{display:block;width:100%;height:100%;object-fit:contain}
+#task-form{position:absolute;top:74%;left:18%;right:15%;height:7%;gap:1cqw}
+#task-form:not([hidden]){display:flex}
+#task-form input{width:100%;min-width:0;background:#f9b8d1;color:#4f2639;border:1px solid #be6388;border-radius:1.6cqw;padding:0 1.5cqw;font-size:3.4cqw}
+#task-form button{background:#823a5c;color:#fff;border:0;border-radius:1.6cqw;padding:0 2cqw;font-size:3.3cqw}
+#notice{position:absolute;top:80.6%;left:17%;right:15%;min-height:1em;text-align:center;color:#822044;font-size:3cqw;font-weight:700;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:center;margin:1.05rem 0}
+.tools select,.tools button,.links a{border:1px solid #bb6e8b;border-radius:100px;padding:.38rem .8rem;background:#fff8fb;color:#69364c}
+.links{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin:1.35rem 0 .5rem}
+.links a{font-weight:650;color:#713452;text-decoration:none}.links a:first-child{background:#783653;color:white}.links a:hover,.tools button:hover{box-shadow:0 0 0 2px #dba2b9}
+small{color:#74465a} @media(prefers-reduced-motion:reduce){#fill{transition:none}}
+</style>
+<main>
+<p class="eyebrow">Desktop Widgets · Try it here</p>
+<h1>Pink Pixel To-Do</h1>
+<p class="intro">Tick a task, tap the pink <strong>+</strong> to add one, or try another size. No install needed.</p>
+<div id="frame">
+<section id="widget" aria-label="Pink Pixel To-Do notebook">
+<img id="art" alt="">
+<div id="rows"></div>
+<form id="task-form" hidden>
+<input id="task-text" maxlength="512" aria-label="New task" autocomplete="off" placeholder="Type a task…"><button type="submit">Add</button>
+</form>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="progress" role="progressbar" aria-label="Tasks done" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+<div id="percent" aria-hidden="true"></div>
+<button id="plus" type="button" aria-label="Add task" title="Add task"><img alt=""></button>
+</section>
+</div>
+<div class="tools"><label for="size">Notebook size</label><select id="size">
+<option>60%</option><option>70%</option><option>80%</option><option>90%</option><option selected>100%</option><option>110%</option><option>125%</option><option>140%</option>
+</select><button id="reset" type="button">Reset demo</button></div>
+<small>Demo tasks save in this browser only. The Windows widget keeps its own tasks.</small>
+<div class="links"><a href="https://github.com/vaishnavi-ctrl-jpg/WIDGETS-/raw/refs/heads/main/widgets/pink-pixel-todo/downloads/Pink-Pixel-Todo.rmskin">Download for Windows</a><a href="https://github.com/vaishnavi-ctrl-jpg/WIDGETS-/tree/main/widgets/pink-pixel-todo">Setup instructions</a></div>
+<noscript>Enable JavaScript to try the notebook.</noscript>
+</main>
+<script>
+'use strict';
+const assetRoot='https://raw.githubusercontent.com/vaishnavi-ctrl-jpg/WIDGETS-/main/widgets/pink-pixel-todo/PinkPixelTodo/%40Resources/';
+const asset=name=>assetRoot+name+'.png';
+const get=id=>document.getElementById(id);
+const rows=get('rows'), form=get('task-form'), input=get('task-text'), plus=get('plus'), label=get('notice');
+const icons=['plant','pencil','dog','water','heart','sparkle','none'];
+const key='pink-pixel-todo-demo-v1';
+const examples=()=>[['Water plants','plant'],['Finish homework','pencil'],['Walk the dog','dog'],['Stay hydrated','water']].map(([text,icon],i)=>({text,icon,done:i<3}));
+const canvas=document.createElement('canvas').getContext('2d');
+function fits(text){canvas.font='650 20px system-ui';return canvas.measureText(text).width<=226}
+function read(){
+ try{
+   const v=JSON.parse(localStorage.getItem(key));
+   if(Array.isArray(v)&&v.length<=5&&v.every(x=>x&&typeof x.text==='string'&&x.text.length<=512&&typeof x.done==='boolean'&&icons.includes(x.icon)))return v;
+ }catch{}
+ return examples();
+}
+let tasks=read();
+get('art').src=asset('Notebook');plus.firstElementChild.src=asset('AddTask');
+function button(cls,name,text=''){
+ const el=document.createElement('button');
+ el.type='button';el.className=cls;el.setAttribute('aria-label',name);el.textContent=text;return el;
+}
+function icon(el,name){const img=new Image();img.src=asset(name);img.alt='';el.append(img)}
+function render(){
+ rows.replaceChildren();
+ tasks.forEach((t,i)=>{
+  const row=document.createElement('div');row.className='task';
+  const mark=button('mark','Complete '+t.text);
+  mark.setAttribute('aria-pressed',String(t.done));
+  icon(mark,t.done?'box-checked':'box-unchecked');
+  const title=button('title',t.text,t.text);
+  title.title=t.text;title.setAttribute('aria-pressed',String(t.done));
+  function toggle(cls){t.done=!t.done;update();rows.children[i]?.querySelector(cls)?.focus()}
+  mark.onclick=()=>toggle('.mark');title.onclick=()=>toggle('.title');
+  const swap=button('icon','Change icon for '+t.text);swap.title='Change icon';
+  icon(swap,'icon-'+t.icon);
+  swap.onclick=()=>{t.icon=icons[(icons.indexOf(t.icon)+1)%icons.length];update();rows.children[i]?.querySelector('.icon')?.focus()};
+  const del=button('remove','Delete '+t.text,'×');
+  del.onclick=()=>{tasks.splice(i,1);label.textContent='';update();(rows.children[Math.min(i,tasks.length-1)]?.querySelector('.remove')||plus).focus()};
+  row.append(mark,title,swap,del);rows.append(row);
+ });
+ const pct=tasks.length?Math.round(tasks.filter(t=>t.done).length*100/tasks.length):0;
+ get('fill').style.width=pct+'%';get('percent').textContent=pct+'% DONE';get('progress').setAttribute('aria-valuenow',String(pct));
+}
+function update(){try{localStorage.setItem(key,JSON.stringify(tasks))}catch{}render()}
+function closeForm(){form.hidden=true;input.value='';label.textContent='';plus.focus()}
+plus.onclick=()=>{
+ if(tasks.length>=5){label.textContent='5 tasks max';return}
+ form.hidden=false;label.textContent='';input.focus();
+};
+input.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();closeForm()}};
+input.oninput=()=>{label.textContent=''};
+form.onsubmit=e=>{
+ e.preventDefault();const text=input.value.trim();
+ if(!text){input.focus();return}
+ if(tasks.length>=5){closeForm();label.textContent='5 tasks max';return}
+ if(!fits(text)){label.textContent='text too long';input.focus();return}
+ tasks.push({text,icon:'sparkle',done:false});closeForm();update();
+};
+get('reset').onclick=()=>{tasks=examples();form.hidden=true;input.value='';label.textContent='';update()};
+get('size').onchange=e=>get('frame').style.setProperty('--widget-width',489*parseInt(e.target.value,10)/100+'px');
+render();
+</script>
+</html>
