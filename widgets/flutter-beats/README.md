@@ -6,7 +6,7 @@ A pink pixel music player with animated bunny album art, three built-in synth tr
 
 - Press **Play** to start a demo track. Use **Previous/Next** or drag the progress bar to seek.
 - Use **+ Add Songs** to choose or drop a local audio file. Files are played in your browser and aren't uploaded.
-- Paste a Spotify track, album, playlist, or episode link to try Spotify's embedded player. The widget does not access your Spotify account. What you can play depends on Spotify and your browser; the **Open in Spotify** link is available as a fallback.
+- Paste a Spotify track, album, playlist, or episode link to try Spotify's embedded player. The pink Play/Pause button controls Spotify when its player is ready. For podcast episodes, the pink progress bar uses Spotify's real timing and supports seeking. Spotify's own card stays visible below the widget. The widget does not access your Spotify account. What you can play depends on Spotify and your browser; the **Open in Spotify** link is available as a fallback.
 - The added tracks last for the current session. The built-in tracks and local files work offline; Spotify requires internet.
 
 ## Download and open

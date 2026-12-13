@@ -95,7 +95,7 @@
     }
 
     #album-canvas,
-    #spotify-embed-wrap {
+    #legacy-spotify-embed-wrap {
       width: 100%;
       height: 100%;
       display: block;
@@ -103,7 +103,7 @@
       image-rendering: crisp-edges;
     }
 
-    #spotify-embed-wrap iframe {
+    #legacy-spotify-embed-wrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
@@ -444,9 +444,12 @@ button,input{font:inherit}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e143a;outline-offset:2px}
 #spotify-embed-wrap{position:static;width:100%;height:auto;margin:12px 0 0}
 #spotify-embed-wrap iframe{display:block;width:100%;height:152px;border:0;border-radius:10px}
-#player-window.spotify-active :is(#btn-play,#btn-prev,#btn-next,#local-progress,#eq-bars){display:none!important}
-#spotify-track-nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:8px}
-#spotify-track-nav button{padding:4px 9px;border:1px solid #d9889e;border-radius:7px;background:#fff5f8;color:#943f59;font-size:12px;font-weight:650}
+#spotify-source{width:min(680px,100%);margin:10px auto 0}
+#spotify-source p{color:#f1b6cb;font-size:11px;margin:3px 0 0;text-align:center}
+#spotify-source a{color:inherit}
+#spotify-embed-wrap{width:100%;height:auto;margin:0}
+#spotify-embed-wrap iframe{display:block;width:100%;height:152px;border:0}
+#progress-track[aria-disabled=true]{opacity:.45;cursor:default}
 #playback-status{font:13px system-ui;color:#f6bbcf;margin:.55rem 0}
 #playback-status:empty{display:none}
 .widget-links{display:flex;gap:1rem;justify-content:center;margin-top:.65rem;font:13px system-ui}
@@ -696,11 +699,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         </div>
       </div>
 
-      <nav id="spotify-track-nav" class="hidden" aria-label="Browse tracks in Flutter Beats">
-        <button type="button" id="spotify-prev">← Previous in widget</button>
-        <button type="button" id="spotify-next">Next in widget →</button>
-      </nav>
-      <div id="spotify-embed-wrap" class="hidden" aria-label="Spotify player"></div>
       <!-- Bottom Progress Bar & Timestamps -->
       <div id="local-progress" class="mt-4 sm:mt-5">
         <div id="progress-track" class="progress-track" role="slider" aria-label="Track Progress" aria-valuemin="0" aria-valuemax="195" aria-valuenow="84">
@@ -716,6 +714,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
     </div>
   </div>
 
+  <aside id="spotify-source" class="hidden" aria-label="Official Spotify player">
+    <div id="spotify-embed-wrap"></div>
+    <p><a href="https://www.spotify.com/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Spotify privacy policy</a> · Loading Spotify may set cookies. Flutter Beats does not collect Spotify sign-in details.</p>
+  </aside>
   <div class="hint-pill">
     CLICK + ADD SONGS FOR SPOTIFY OR AUDIO UPLOAD • SPACE TO PLAY/PAUSE
   </div>
@@ -757,7 +759,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
             </div>
           </div>
           <p class="text-[12px] leading-snug" style="color:#9e5266">
-            Paste a Spotify track, album, or playlist link. Use Spotify’s player for playback; this widget never asks for your Spotify email or password.
+            Paste a Spotify track, album, or playlist link. Use the pink controls when Spotify is ready, or the official player below. This widget never asks for your Spotify email or password.
           </p>
           <div class="flex flex-col sm:flex-row gap-2">
             <input id="spotify-url-input" type="text" class="pixel-input flex-1" aria-label="Spotify link" placeholder="https://open.spotify.com/track/…" maxlength="500" />
@@ -834,6 +836,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       const windowBody = document.getElementById('window-body');
       const albumCanvas = document.getElementById('album-canvas');
       const spotifyEmbedWrap = document.getElementById('spotify-embed-wrap');
+      const spotifySource = document.getElementById('spotify-source');
       const spotifyOpenExt = document.getElementById('spotify-open-ext');
       const ctx = albumCanvas.getContext('2d');
       ctx.imageSmoothingEnabled = false;
@@ -1340,30 +1343,14 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         updateMarquee(artistMarqueeBox, trackArtistEl);
 
         // Always keep the cute winged bunny album art visible in the frame
-        spotifyEmbedWrap.classList.add('hidden');
-        spotifyEmbedWrap.replaceChildren();
-        playerWindow.classList.toggle('spotify-active', track.type === 'spotify');
-        document.getElementById('spotify-track-nav').classList.toggle('hidden', track.type !== 'spotify');
-        btnPlay.disabled = track.type === 'spotify';
-        btnPlay.setAttribute('aria-label', track.type === 'spotify' ? 'Use the Spotify player below' : 'Play or pause');
-        progressTrack.setAttribute('aria-disabled', String(track.type === 'spotify'));
         albumCanvas.classList.remove('hidden');
-
         if (track.type === 'spotify') {
           sourceBadgeEl.textContent = 'SPOTIFY';
           sourceBadgeEl.style.backgroundColor = '#dcfce7';
           sourceBadgeEl.style.color = '#15803d';
           spotifyOpenExt.classList.remove('hidden');
           spotifyOpenExt.href = track.openUrl;
-          const embed = document.createElement('iframe');
-          embed.src = track.embedUrl;
-          embed.title = 'Spotify player';
-          embed.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-          embed.referrerPolicy = 'no-referrer';
-          embed.height = '152';
-          spotifyEmbedWrap.append(embed);
-          spotifyEmbedWrap.classList.remove('hidden');
-        } else if (track.type === 'file') {
+                } else if (track.type === 'file') {
           sourceBadgeEl.textContent = 'AUDIO FILE';
           sourceBadgeEl.style.backgroundColor = '#fce7f3';
           sourceBadgeEl.style.color = '#9d174d';
@@ -1386,8 +1373,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         progressTrack.setAttribute('aria-valuemax', String(Math.floor(total)));
         progressTrack.setAttribute('aria-valuenow', String(Math.floor(currentTime)));
 
-        timeElapsedEl.textContent = formatMMSS(currentTime);
-        timeDurationEl.textContent = formatMMSS(total);
+        const spotify = track.type === 'spotify';
+        const known = !spotify || track.duration > 0;
+        progressTrack.setAttribute('aria-disabled', String(spotify && !canSeekSpotify(track)));
+        timeElapsedEl.textContent = known ? formatMMSS(currentTime) : '–:––';
+        timeDurationEl.textContent = known ? formatMMSS(total) : '–:––';
+        btnPlay.disabled = spotify && !spotifyState?.ready;
+        btnPlay.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
 
         if (isPlaying) {
           iconPlay.classList.add('hidden');
@@ -1399,6 +1391,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       }
 
       function loadTrack(index, autoPlay = false) {
+        clearSpotify();
         trackIndex = (index + playlist.length) % playlist.length;
         isPlaying = false;
         playbackStatus.textContent = "";
@@ -1418,6 +1411,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         syncSourceDisplay();
         syncPlayerUI();
 
+        if (track.type === 'spotify') connectSpotify(track);
         if (autoPlay && track.type !== 'spotify') {
           isPlaying = true;
           if (track.type === 'file') {
@@ -1434,7 +1428,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
 
       function togglePlay() {
         const track = playlist[trackIndex];
-        if (track.type === "spotify") return;
+        if (track.type === 'spotify') {
+          if (spotifyState?.ready) {
+            try {
+              if (isPlaying) spotifyState.controller.pause();
+              else spotifyState.controller.resume();
+            } catch { playbackStatus.textContent = 'Use the Spotify player below if playback does not start.'; }
+          }
+          return;
+        }
         isPlaying = !isPlaying;
 
         if (isPlaying) {
@@ -1545,6 +1547,103 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         }
       });
 
+      let spotifyState = null;
+      let spotifyApiPromise = null;
+
+      function spotifyApi() {
+        if (!spotifyApiPromise) spotifyApiPromise = new Promise((resolve,reject) => {
+          const tag = document.createElement('script');
+          const timer = setTimeout(() => { tag.remove(); reject(new Error('Spotify SDK timed out')); }, 6500);
+          window.onSpotifyIframeApiReady = api => { clearTimeout(timer); resolve(api); };
+          tag.onerror = () => { clearTimeout(timer); tag.remove(); reject(new Error('Spotify SDK unavailable')); };
+          tag.src = 'https://open.spotify.com/embed/iframe-api/v1';
+          tag.async = true;
+          document.head.append(tag);
+        }).catch(error => { spotifyApiPromise = null; throw error; });
+        return spotifyApiPromise;
+      }
+
+      function clearSpotify() {
+        const old = spotifyState;
+        spotifyState = null;
+        if (old) {
+          clearTimeout(old.timeout);
+          old.request.abort();
+          old.controller?.destroy();
+        }
+        spotifyEmbedWrap.replaceChildren();
+        spotifySource.classList.add('hidden');
+      }
+
+      function canSeekSpotify(track) {
+        return !!(spotifyState?.ready && track.kind === 'episode' && track.duration > 0);
+      }
+
+      function seekSpotify(seconds) {
+        const track = playlist[trackIndex];
+        if (!canSeekSpotify(track)) return;
+        const target = Math.min(track.duration,Math.max(0,Math.round(seconds)));
+        try { spotifyState.controller.seek(target); }
+        catch { playbackStatus.textContent = 'Use Spotify’s progress bar to seek this item.'; }
+      }
+
+      function connectSpotify(track) {
+        track.duration = 0;
+        const state = {ready:false, controller:null, request:new AbortController(), timeout:null};
+        spotifyState = state;
+        spotifySource.classList.remove('hidden');
+        const target = document.createElement('div');
+        spotifyEmbedWrap.replaceChildren(target);
+        const fallback = () => {
+          if (spotifyState !== state || state.ready || state.fallback) return;
+          state.fallback = true;
+          state.controller?.destroy();
+          state.controller = null;
+          const frame = document.createElement('iframe');
+          frame.title = 'Spotify player';
+          frame.src = track.embedUrl;
+          frame.height = 152;
+          frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+          spotifyEmbedWrap.replaceChildren(frame);
+          playbackStatus.textContent = 'Custom controls are unavailable here. Play in the Spotify card below.';
+          syncPlayerUI();
+        };
+        state.timeout = setTimeout(fallback,12000);
+        spotifyApi().then(api => {
+          if (spotifyState !== state || state.fallback) return;
+          api.createController(target,{url:track.openUrl,width:Math.max(180,Math.floor(spotifyEmbedWrap.clientWidth)),height:152},controller => {
+            if (spotifyState !== state || state.fallback) { controller.destroy(); return; }
+            state.controller = controller;
+            controller.addListener('ready',() => {
+              if (spotifyState !== state) return;
+              clearTimeout(state.timeout);
+              state.ready = true;
+              playbackStatus.textContent = '';
+              syncPlayerUI();
+            });
+            controller.addListener('playback_update',event => {
+              if (spotifyState !== state || state.fallback || !event?.data) return;
+              const d = event.data;
+              state.ready = true;
+              clearTimeout(state.timeout);
+              if (Number.isFinite(d.duration) && d.duration > 0) track.duration = d.duration/1000;
+              if (!isScrubbing && Number.isFinite(d.position) && d.position >= 0) currentTime = d.position/1000;
+              if (typeof d.isPaused === 'boolean') isPlaying = !d.isPaused;
+              syncPlayerUI();
+            });
+          });
+        }).catch(fallback);
+        fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(track.openUrl),{
+          signal:state.request.signal,credentials:'omit',referrerPolicy:'no-referrer'
+        }).then(response => response.ok ? response.json() : null).then(meta => {
+          if (spotifyState !== state || !meta?.title || typeof meta.title !== 'string') return;
+          track.title = meta.title.trim().slice(0,220) || track.title;
+          if (typeof meta.author_name === 'string' && meta.author_name.trim()) track.artist = meta.author_name.trim().slice(0,100);
+          syncSourceDisplay();
+        }).catch(()=>{});
+        syncPlayerUI();
+      }
+
       function addSpotifyTrackToPlaylist(urlStr) {
         const parsed = parseSpotifyUrl(urlStr);
         if (!parsed) {
@@ -1554,8 +1653,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         playlist.push({
           type: 'spotify',
           title: 'Spotify ' + parsed.kind,
-          artist: 'Use the Spotify player below',
-          duration: 1,
+          artist: 'Spotify',
+          kind: parsed.kind,
+          duration: 0,
           initialTime: 0,
           embedUrl: parsed.embedUrl,
           openUrl: parsed.openUrl,
@@ -1626,8 +1726,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       btnPlay.addEventListener('click', togglePlay);
       btnPrev.addEventListener('click', () => changeTrack(-1));
       btnNext.addEventListener('click', () => changeTrack(1));
-      document.getElementById('spotify-prev').addEventListener('click', () => changeTrack(-1));
-      document.getElementById('spotify-next').addEventListener('click', () => changeTrack(1));
 
       document.getElementById('btn-min').addEventListener('click', () => {
         playClickBeep(560);
@@ -1662,7 +1760,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       }
 
       progressTrack.addEventListener('pointerdown', (e) => {
-        if (playlist[trackIndex].type === 'spotify') return;
+        if (playlist[trackIndex].type === 'spotify' && !canSeekSpotify(playlist[trackIndex])) return;
         isScrubbing = true;
         progressTrack.setPointerCapture(e.pointerId);
         scrubToPointer(e.clientX);
@@ -1677,9 +1775,11 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       progressTrack.addEventListener('pointerup', (e) => {
         if (isScrubbing) {
           isScrubbing = false;
+          if (playlist[trackIndex].type === 'spotify') seekSpotify(currentTime);
           progressTrack.releasePointerCapture(e.pointerId);
         }
       });
+      progressTrack.addEventListener('pointercancel',() => { isScrubbing = false; });
 
       // Keyboard shortcuts (Space, Left/Right arrows)
       window.addEventListener('keydown', (e) => {
@@ -1695,7 +1795,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
           togglePlay();
         } else if (e.code === 'ArrowRight') {
           const track = playlist[trackIndex];
-          if (track.type === 'spotify') return;
+          if (track.type === 'spotify') { seekSpotify(currentTime+5); return; }
           currentTime = Math.min(track.duration, currentTime + 5);
           if (track.type === 'file' && Number.isFinite(htmlAudio.duration)) {
             htmlAudio.currentTime = currentTime;
@@ -1703,7 +1803,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
           syncPlayerUI();
         } else if (e.code === 'ArrowLeft') {
           const track = playlist[trackIndex];
-          if (track.type === 'spotify') return;
+          if (track.type === 'spotify') { seekSpotify(currentTime-5); return; }
           currentTime = Math.max(0, currentTime - 5);
           if (track.type === 'file' && Number.isFinite(htmlAudio.duration)) {
             htmlAudio.currentTime = currentTime;
