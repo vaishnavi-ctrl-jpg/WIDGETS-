@@ -25,6 +25,6 @@ The area outside the notebook is transparent. The four example tasks shown above
 
 Copy the [PinkPixelTodo](PinkPixelTodo/) folder into **Documents → Rainmeter → Skins** (or your configured Skins directory). Keep any existing `PinkPixelTodo/@Resources/Tasks.txt`. In **Manage Rainmeter**, click **Refresh all**, select **PinkPixelTodo.ini**, and click **Load**. If the skin is already visible, right-click it and choose **Refresh skin**.
 
-## Development
+## Files and development
 
-The skin and artwork are in `PinkPixelTodo/`. From this directory on Linux, run `python tests/verify.py` with Python, Pillow, and liblua5.4 installed to test task rules, local storage, and the eight Rainmeter size configurations.
+The Rainmeter configuration, Lua behavior, and pixel artwork are in [`PinkPixelTodo/`](PinkPixelTodo/). The browser version is in [`demo.html`](demo.html), and the installer is in [`downloads/`](downloads/). The public preview is published from [`docs/index.html`](../../docs/index.html). From this directory on Linux, run `python tests/verify.py` with Python, Pillow, and liblua5.4 installed to test task rules, local storage, and the eight Rainmeter size configurations.

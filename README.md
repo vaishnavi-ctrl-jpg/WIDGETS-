@@ -1,25 +1,19 @@
 # Desktop Widgets
 
-A collection of small, customizable widgets for the Windows desktop. Each widget has its own preview, download, and setup instructions so you only install the ones you want.
+A collection of small, customizable widgets. Pick one to try in your browser, browse the source, or download it without cloning the whole repo.
 
-## Pink Pixel To-Do
+## Widget directory
 
-[![Pink Pixel To-Do: a pink spiral notebook with four example tasks, a progress bar, and a plus button](widgets/pink-pixel-todo/preview.png)](widgets/pink-pixel-todo/README.md)
+| Widget | Folder | Live preview | Download | Instructions |
+| --- | --- | --- | --- | --- |
+| **Pink Pixel To-Do** · A pink spiral notebook for checking off tasks | [Folder](widgets/pink-pixel-todo/) | [Interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/) | [Rainmeter skin](widgets/pink-pixel-todo/downloads/Pink-Pixel-Todo.rmskin?raw=true) | [Install on Windows](widgets/pink-pixel-todo/README.md#install-on-windows) |
+| **Pink Pixel Butterfly Weather** · An animated weather window with five themes | [Folder](widgets/pink-pixel-butterfly-weather/) | [Interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/weather/) | [HTML ZIP](widgets/pink-pixel-butterfly-weather/downloads/Pink-Pixel-Butterfly-Weather.zip?raw=true) | [Download and open](widgets/pink-pixel-butterfly-weather/README.md#download-and-open) |
 
-A pink pixel-art checklist that sits over your existing wallpaper. Add up to five tasks, check them off, and resize the notebook without changing your desktop background.
+## Which download do I use?
 
-**[Try the interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/)** · **[Download Pink Pixel To-Do](widgets/pink-pixel-todo/downloads/Pink-Pixel-Todo.rmskin?raw=true)** · [Setup and controls](widgets/pink-pixel-todo/README.md)
+- **Rainmeter skin (.rmskin):** Install [Rainmeter](https://www.rainmeter.net/) on Windows, open the widget file, click **Install**, and drag the widget into place on your desktop.
+- **HTML ZIP (.zip):** Extract it and open the HTML file in your browser. No Rainmeter or installation required.
 
-## Pink Pixel Butterfly Weather
+## How the repo is organized
 
-An animated pixel-art weather window with five preview themes, a clickable butterfly mascot, and a °C/°F toggle. Search for a city to see live weather, or try the sample forecast without sharing your location.
-
-**[Try the interactive weather demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/weather/)** · [Download and setup](widgets/pink-pixel-butterfly-weather/README.md)
-
-### How to put a Rainmeter widget on your desktop
-
-1. Install [Rainmeter](https://www.rainmeter.net/) on Windows if you don't already have it.
-2. Download the **.rmskin** file for the widget you want. Double-click it, then click **Install**. No need to clone or download this whole repository.
-3. Drag the installed widget into place on your desktop. To try it without installing anything, open the interactive browser demo above.
-
-See [Rainmeter's installation guide](https://docs.rainmeter.net/manual/installing-skins/) for portable installations.
+Each folder in [`widgets/`](widgets/) contains that widget’s source, its own README with setup steps, and its downloads. [`docs/`](docs/) contains the published GitHub Pages demos.

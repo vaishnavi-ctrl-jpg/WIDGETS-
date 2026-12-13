@@ -11,8 +11,11 @@ A pink pixel-art weather window with a butterfly mascot and animated sunny, clou
 
 ## Download and open
 
-1. Open the [live demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/weather/).
-2. Click **Download HTML** under the widget.
-3. Open `Pink-Pixel-Butterfly-Weather.html` in Edge, Chrome, or Firefox. No installation is needed. This is a browser-based widget, not a Rainmeter skin.
+1. [Download the ZIP](downloads/Pink-Pixel-Butterfly-Weather.zip?raw=true) and extract it. You can also click **Download HTML** in the [live demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/weather/) to get the file directly.
+2. Open `Pink-Pixel-Butterfly-Weather.html` in Edge, Chrome, or Firefox. No installation is needed. This is a browser-based widget, not a Rainmeter skin.
 
-[View the standalone HTML source](../../docs/weather/index.html).
+## Files and development
+
+[`Pink-Pixel-Butterfly-Weather.html`](Pink-Pixel-Butterfly-Weather.html) contains the complete widget: pixel artwork, layout, animations, themes, and live weather controls. It requires no build step. Open it in your browser to preview a change.
+
+Keep the [published copy](../../docs/weather/index.html) and the [download ZIP](downloads/) in sync when updating the widget.
