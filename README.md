@@ -10,7 +10,13 @@ A pink pixel-art checklist that sits over your existing wallpaper. Add up to fiv
 
 **[Try the interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/)** · **[Download Pink Pixel To-Do](widgets/pink-pixel-todo/downloads/Pink-Pixel-Todo.rmskin?raw=true)** · [Setup and controls](widgets/pink-pixel-todo/README.md)
 
-### How to put a widget on your desktop
+## Pink Pixel Butterfly Weather
+
+An animated pixel-art weather window with five preview themes, a clickable butterfly mascot, and a °C/°F toggle. Search for a city to see live weather, or try the sample forecast without sharing your location.
+
+**[Try the interactive weather demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/weather/)** · [Download and setup](widgets/pink-pixel-butterfly-weather/README.md)
+
+### How to put a Rainmeter widget on your desktop
 
 1. Install [Rainmeter](https://www.rainmeter.net/) on Windows if you don't already have it.
 2. Download the **.rmskin** file for the widget you want. Double-click it, then click **Install**. No need to clone or download this whole repository.
