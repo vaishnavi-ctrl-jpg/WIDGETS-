@@ -444,7 +444,9 @@ button,input{font:inherit}button:disabled{opacity:.5;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e143a;outline-offset:2px}
 #spotify-embed-wrap{position:static;width:100%;height:auto;margin:12px 0 0}
 #spotify-embed-wrap iframe{display:block;width:100%;height:152px;border:0;border-radius:10px}
-#progress-track[aria-disabled=true]{opacity:.45;cursor:default}
+#player-window.spotify-active :is(#btn-play,#btn-prev,#btn-next,#local-progress,#eq-bars){display:none!important}
+#spotify-track-nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:8px}
+#spotify-track-nav button{padding:4px 9px;border:1px solid #d9889e;border-radius:7px;background:#fff5f8;color:#943f59;font-size:12px;font-weight:650}
 #playback-status{font:13px system-ui;color:#f6bbcf;margin:.55rem 0}
 #playback-status:empty{display:none}
 .widget-links{display:flex;gap:1rem;justify-content:center;margin-top:.65rem;font:13px system-ui}
@@ -694,9 +696,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         </div>
       </div>
 
+      <nav id="spotify-track-nav" class="hidden" aria-label="Browse tracks in Flutter Beats">
+        <button type="button" id="spotify-prev">← Previous in widget</button>
+        <button type="button" id="spotify-next">Next in widget →</button>
+      </nav>
       <div id="spotify-embed-wrap" class="hidden" aria-label="Spotify player"></div>
       <!-- Bottom Progress Bar & Timestamps -->
-      <div class="mt-4 sm:mt-5">
+      <div id="local-progress" class="mt-4 sm:mt-5">
         <div id="progress-track" class="progress-track" role="slider" aria-label="Track Progress" aria-valuemin="0" aria-valuemax="195" aria-valuenow="84">
           <div id="progress-fill" class="progress-fill" style="width: 43.07%;"></div>
           <div id="progress-thumb" class="progress-thumb" style="left: 43.07%;"></div>
@@ -1336,6 +1342,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
         // Always keep the cute winged bunny album art visible in the frame
         spotifyEmbedWrap.classList.add('hidden');
         spotifyEmbedWrap.replaceChildren();
+        playerWindow.classList.toggle('spotify-active', track.type === 'spotify');
+        document.getElementById('spotify-track-nav').classList.toggle('hidden', track.type !== 'spotify');
         btnPlay.disabled = track.type === 'spotify';
         btnPlay.setAttribute('aria-label', track.type === 'spotify' ? 'Use the Spotify player below' : 'Play or pause');
         progressTrack.setAttribute('aria-disabled', String(track.type === 'spotify'));
@@ -1618,6 +1626,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6e14
       btnPlay.addEventListener('click', togglePlay);
       btnPrev.addEventListener('click', () => changeTrack(-1));
       btnNext.addEventListener('click', () => changeTrack(1));
+      document.getElementById('spotify-prev').addEventListener('click', () => changeTrack(-1));
+      document.getElementById('spotify-next').addEventListener('click', () => changeTrack(1));
 
       document.getElementById('btn-min').addEventListener('click', () => {
         playClickBeep(560);
