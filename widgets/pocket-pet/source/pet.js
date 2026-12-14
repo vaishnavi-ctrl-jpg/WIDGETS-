@@ -536,6 +536,8 @@
 
       // Create Three.js texture from pixelCanvas
       const screenTexture = new THREE.CanvasTexture(pixelCanvas);
+      // The canvas palette is already sRGB. Decode it before WebGL output encoding.
+      screenTexture.encoding = THREE.sRGBEncoding;
       screenTexture.magFilter = THREE.NearestFilter;
       screenTexture.minFilter = THREE.NearestFilter;
       screenTexture.generateMipmaps = false;
@@ -822,8 +824,8 @@
       glareCanvas.height = 192;
       const gCtx = glareCanvas.getContext('2d');
       const glareGrad = gCtx.createLinearGradient(0, 0, 160, 150);
-      glareGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
-      glareGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.12)');
+      glareGrad.addColorStop(0, 'rgba(255, 255, 255, 0.10)');
+      glareGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.035)');
       glareGrad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
       gCtx.fillStyle = glareGrad;
       gCtx.beginPath();
