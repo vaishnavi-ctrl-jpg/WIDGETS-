@@ -2,19 +2,20 @@
 
 [**Try the interactive demo**](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/flutter-beats/)
 
-A pink pixel music player with animated bunny album art, three built-in synth tracks, and an animated equalizer.
+A pink pixel music player with animated bunny album art, an animated equalizer, and seven built-in tracks, from a music-box waltz to ocean surf.
 
-- Press **Play** to start a demo track. Use **Previous/Next** or drag the progress bar to seek.
-- Use **+ Add Songs** to choose or drop a local audio file. Files are played in your browser and aren't uploaded.
-- Paste a Spotify track, album, playlist, or episode link to try Spotify's embedded player. The pink Play/Pause button controls Spotify when its player is ready. For podcast episodes, the pink progress bar uses Spotify's real timing and supports seeking. Spotify's own card stays visible below the widget. The widget does not access your Spotify account. What you can play depends on Spotify and your browser; the **Open in Spotify** link is available as a fallback.
-- The added tracks last for the current session. The built-in tracks and local files work offline; Spotify requires internet.
+- Press **Play** to start **tuturina**, an original music-box tune. The pink buttons play, pause, and switch tracks; the progress bar seeks through the current track.
+- Press **Next Track** to hear **Quiet Desk** (a mellow study beat), **Calm by the Ocean** (rolling surf), and **mocqweenbirdz** (woodland birdsong). The two soundscapes have no music.
+- Use **+ Add Songs** to choose or drop a local audio file. The file stays on your device.
+- You can also paste a **direct HTTPS audio link**, for example a URL that opens an MP3 or WAV file. Normal music and video page links won’t play here. Linked audio needs internet access and a host that permits playback in a browser.
+- Added tracks last until you close or refresh the page. Built-in tracks and local files work offline.
 
 ## Download and open
 
 1. [Download the ZIP](downloads/Flutter-Beats.zip?raw=true) and extract it.
 2. Open `Flutter-Beats.html` in Chrome, Edge, or Firefox.
-3. Press **Play** to start. No Rainmeter or app installation is needed.
+3. Press **Play** to start. No installation is needed.
 
 ## Files and development
 
-[`Flutter-Beats.html`](Flutter-Beats.html) contains the complete source: pixel artwork, player controls, playlists, and Web Audio synthesizer. There is no build step. Keep the [published copy](../../docs/flutter-beats/index.html) and the download ZIP in sync when updating it.
+[`Flutter-Beats.html`](Flutter-Beats.html) contains the complete source: pixel artwork, player controls, embedded MP3 playlist, and Web Audio synthesizer. There is no build step. Keep the [published copy](../../docs/flutter-beats/index.html) and the download ZIP in sync when updating it.
