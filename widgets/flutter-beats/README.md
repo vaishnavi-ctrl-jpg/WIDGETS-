@@ -2,10 +2,10 @@
 
 [**Try the interactive demo**](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/flutter-beats/)
 
-A pink pixel music player with animated bunny album art, an animated equalizer, and seven built-in tracks, from a music-box waltz to ocean surf.
+A pink pixel music player with animated bunny album art, an animated equalizer, and five built-in tracks, from a music-box waltz to ocean surf.
 
 - Press **Play** to start **tuturina**, an original music-box tune. The pink buttons play, pause, and switch tracks; the progress bar seeks through the current track.
-- Press **Next Track** to hear **Locked In, Kinda** (a mellow study beat), **Sea You Offline** (rolling surf), and **mocqweenbirdz** (woodland birdsong). The two soundscapes have no music.
+- Press **Next Track** to hear **Locked In, Kinda** (a mellow study beat), **Sea You Offline** (rolling surf), **mocqweenbirdz** (woodland birdsong), and **Meadow Dreams** (lo-fi synth). The two soundscapes have no music.
 - Use **+ Add Songs** to choose or drop a local audio file. The file stays on your device.
 - You can also paste a **direct HTTPS audio link**, for example a URL that opens an MP3 or WAV file. Normal music and video page links won’t play here. Linked audio needs internet access and a host that permits playback in a browser.
 - Added tracks last until you close or refresh the page. Built-in tracks and local files work offline.
