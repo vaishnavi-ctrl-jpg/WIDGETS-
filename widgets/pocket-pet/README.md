@@ -2,7 +2,17 @@
 
 A pastel 3D handheld with a winged bunny, a butterfly charm, and a pixel meadow mini-game. Collect coins and hearts, change the sky, and work through nine speed levels. The LCD clock follows your device’s local time.
 
-[Play the interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/pocket-pet/) · [Download Pocket Pet ZIP](downloads/Pocket-Pet.zip?raw=true) · [Browse source](source/)
+[Play the interactive demo](https://vaishnavi-ctrl-jpg.github.io/WIDGETS-/pocket-pet/) · [Download Rainmeter skin](downloads/Pocket-Pet.rmskin?raw=true) · [Download Pocket Pet ZIP](downloads/Pocket-Pet.zip?raw=true) · [Browse source](source/)
+
+## Install on Windows
+
+1. Install [Rainmeter](https://www.rainmeter.net/) if it isn't already installed.
+2. Download [Pocket-Pet.rmskin](downloads/Pocket-Pet.rmskin?raw=true). Double-click the file in **Downloads**; do not extract it.
+3. Leave **Load included skins** checked and click **Install**. If the skin doesn't appear, open **Manage Rainmeter → Skins → PocketPet → PocketPet.ini → Load**.
+4. Drag the shell to position it. Hover and scroll to resize, or right-click the skin and choose a size under **Custom skin actions**.
+5. Click **START** to play, **SELECT** to change the level, and the D-pad and pink A/B buttons to move or change the sky. **SFX** toggles sound.
+
+The Windows skin runs offline with clickable controls and an animated LCD. For pointer tilt and keyboard controls, use the browser edition below. See the [Rainmeter source and build notes](rainmeter/).
 
 ## Download and open
 
@@ -11,7 +21,7 @@ A pastel 3D handheld with a winged bunny, a butterfly charm, and a pixel meadow 
 3. Open the extracted folder and double-click **index.html**. If it doesn’t open in a browser, right-click it and choose **Open with → Microsoft Edge** or **Google Chrome**.
 4. Click **START** or press **Enter** to begin. Keep **SFX: ON** if you want sound.
 
-This is a browser widget, not a Rainmeter skin. It runs offline once extracted. No account or installation is required.
+The ZIP is the browser edition, separate from the Windows Rainmeter skin. It runs offline once extracted. No account or installation is required.
 
 ## Controls
 
