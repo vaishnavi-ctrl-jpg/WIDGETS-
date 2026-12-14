@@ -10,6 +10,17 @@ A pink pixel music player with animated bunny album art, an animated equalizer, 
 - You can also paste a **direct HTTPS audio link**, for example a URL that opens an MP3 or WAV file. Normal music and video page links won’t play here. Linked audio needs internet access and a host that permits playback in a browser.
 - Added tracks last until you close or refresh the page. Built-in tracks and local files work offline.
 
+## Install on Windows
+
+1. Install [Rainmeter](https://www.rainmeter.net/) once if you don't already have it.
+2. [Download Flutter-Beats.rmskin](downloads/Flutter-Beats.rmskin?raw=true), then double-click it in Downloads. Don't unzip it.
+3. Leave **Load included skins** checked and click **Install**.
+4. Drag the title bar to move the widget. Hover over it and scroll up or down to resize it.
+
+All five songs are included, and **+ Add Songs** accepts local MP3 or WAV files. The installer includes an unsigned audio plug-in for 32-bit and 64-bit Rainmeter; no separate player is needed. Direct audio URLs remain browser-only.
+
+[Rainmeter source and build notes](downloads/Rainmeter-Source.zip?raw=true). The package passed offline checks; this update has not been smoke-tested on Windows.
+
 ## Download and open
 
 1. [Download the ZIP](downloads/Flutter-Beats.zip?raw=true) and extract it.
